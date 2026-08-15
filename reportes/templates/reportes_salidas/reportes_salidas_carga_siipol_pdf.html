@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ titulo_reporte }}</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+        /* 1. CONFIGURACIÓN DE PÁGINA - Máximo aprovechamiento */
+        @page {
+            size: letter landscape;
+            margin: 0.5cm; /* Margen físico de la hoja reducido */
+        }
+
+        @frame header {
+            -pdf-frame-content: header-content;
+            top: 0.5cm; 
+            left: 1cm;
+            right: 1cm;
+            height: 2.5cm; /* Subimos de 1.8cm a 2.5cm */
+        }
+
+        @frame content {
+            top: 3.0cm; /* Bajamos el inicio del contenido para que no choque */
+            left: 1cm;
+            right: 1cm;
+            bottom: 1.2cm;
+        }
+
+        /* 2. ESTILOS GENERALES */
+        body { 
+            font-family: Arial, sans-serif; 
+            font-size: 8pt; 
+            color: #333; 
+            line-height: 1.0; /* Interlineado comprimido */
+        }
+        
+        #header-content { padding: 0; margin: 0; }
+        h1 { margin: 0; padding: 0; font-size: 13pt; color: #1a4f8d; text-align: center; font-weight: 700; }
+        .header-separator { border-bottom: 2px solid #1a4f8d; margin-top: 2px; margin-bottom: 4px; }
+        
+        #header-content img {
+            /* Eliminamos el max-height tan restrictivo o lo subimos */
+            height: 60px; /* Prueba con un tamaño fijo en px o pt para más control */
+            width: auto;
+            display: block;
+        }
+
+        .clearfix::after { content: ""; display: table; clear: both; }
+
+        /* 3. TABLAS COMPRIMIDAS */
+        table { 
+            width: 100%; /* Aprovecha todo el ancho */
+            border-collapse: collapse; 
+            margin-bottom: 8px; /* Espacio entre tablas reducido */
+        }
+        
+        thead th { 
+            background-color: #1a4f8d; 
+            color: white; 
+            font-weight: bold; 
+            font-size: 7pt;
+            text-transform: uppercase; 
+            padding: 2px 4px; /* Padding mínimo */
+            border: 1px solid #1a4f8d;
+        }
+        
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 2px 4px; /* Padding mínimo vertical y horizontal */
+            text-align: center; 
+        }
+
+        /* Tabla de Información Superior */
+        .info-carga td { border: 1px solid #1a4f8d; }
+
+        /* Detalles y filas alternas */
+        tbody tr:nth-child(even) { background-color: #f7f7f7; }
+        .text-left { text-align: left; }
+
+        /* 4. PIE DE PÁGINA */
+        #footer-content { 
+            font-size: 7pt; 
+            color: #666; 
+            border-top: 1px solid #ccc; 
+            padding-top: 2px; 
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-content" class="clearfix">
+        <table style="width: 100%; border: none; margin-bottom: 0;">
+            <tr>
+                <td style="width: 60%; border: none; text-align: center; padding-bottom: 1px;">
+                    <img src="{{ logo_path }}" alt="Logo" style="height: 50pt;"/> 
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width: 100%; border: none; text-align: center; padding-top: 5px;">
+                    <h1 style="margin: 0; font-size: 15pt;">{{ titulo_reporte|upper }}</h1>
+                </td>
+            </tr>
+        </table>
+        <div class="header-separator"></div>
+    </div> 
+    
+    <table>
+        <thead>
+            <tr>
+                <th width="4%">Nro.</th>
+                <th width="8%">FECHA SIIPOL</th>
+                <th width="12%">COD. GRUPO</th>
+                <th width="20%">INTEGRANTES</th>
+                <th>OBSERVACIONES GENERALES</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for carga in carga_siipol %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td style="font-weight: bold;">{{ carga.fecha_siipol|date:"d/m/Y" }}</td>
+                    <td>{{ carga.cod_grupo.cod_grupo|upper|default:carga.cod_grupo|upper }}</td>
+                    <td>{{ carga.cod_grupo.integrantes|upper|default:"SIN INTEGRANTES" }}</td>
+                    <td class="text-left">{{ carga.observaciones|upper|default:"SIN OBSERVACIONES" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="footer-content">
+        <div style="float: left;">
+            Emitido: {{ fecha_emision|date:"d/m/Y H:i" }} | Página <pdf:pagenumber> de <pdf:pagecount>
+        </div>
+    </div>
+
+    </body>
+</html>

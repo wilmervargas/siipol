@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+    Estadísticas SIIPOL
+{% endblock titulo %}
+
+{% block contenido %}
+
+    <style>
+        /* 1. Estilos para los enlaces del submenú en estado normal */
+        .dropdown-menu li > a {
+            /* Fondo transparente en estado normal */
+            background-color: transparent !important; 
+            
+            /* Quita el borde de los enlaces en estado normal (si lo tuvieran) */
+            border: none !important; 
+            
+            /* Color de texto (ajusta el color según tu fondo) */
+            color: #ffffff !important; 
+        }
+
+        /* 2. Estilos para los enlaces al pasar el ratón (SILUETA/BORDE) */
+        .dropdown-menu li > a:hover,
+        .dropdown-menu li > a:focus {
+            /* Mantiene el fondo transparente */
+            background-color: transparent !important; 
+            
+            /* Mantiene el color de texto */
+            color: #0670fa !important;
+            
+            /* Corrige el relleno para compensar el borde y evitar que salte */
+            padding: 4px 14px !important; 
+        }
+
+        /* 3. Estilos para los contenedores del menú (para quitar el marco exterior) */
+        .dropdown-menu {
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* 4. Forzar el despliegue solo con la clase 'open' (anula hover y requiere clic de JS) */
+        .dropdown:hover > .dropdown-menu {
+            /* Oculta el submenú cuando se hace hover */
+            display: none; 
+        }
+
+        .dropdown.open > .dropdown-menu {
+            /* Asegura que el submenú se muestre solo cuando el JS lo abre al hacer clic */
+            display: block; 
+        }
+
+        /* El botón que activa el dropdown */
+        .dropbtn {
+            /* --- REQUERIMIENTO: Quitar el sombreado/fondo blanco --- */
+            background-color: transparent; /* Fondo transparente */
+            border: none;                /* Quitar el borde */
+            box-shadow: none;            /* Quitar cualquier sombra */
+            
+            /* --- REQUERIMIENTO: No permitir click (Visualmente) --- */
+            cursor: default; /* Muestra el cursor normal, indicando que no es clickeable */
+            
+            /* Heredar estilos de texto para que se vea como los enlaces */
+            font-size: inherit;
+            font-family: inherit;
+            padding-bottom: 15px; /* Esto extiende el área sensible del botón */
+        }
+        /* Definición de la clase que muestra el submenú */
+        .show {
+            display: block; /* Hace visible el submenú */
+        }
+
+        /* Crea un área invisible arriba del menú para que no se cierre al mover el mouse */
+        .dropdown-content::before {
+            content: "";
+            position: absolute;
+            top: -20px; /* Ajusta este número según la separación que tengas */
+            left: 0;
+            width: 100%;
+            height: 20px;
+            display: block;
+        }
+
+        /* 1. Contenedor principal */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* 2. El recuadro de las opciones */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff; /* Fondo blanco sólido */
+            min-width: 180px;          /* Ancho para que quepa el texto */
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.3); /* Sombra fuerte para resaltar */
+            z-index: 9999;             /* ¡IMPORTANTE! Lo pone al frente de todo */
+            top: 100%;                 /* Justo debajo del botón */
+            left: 0;
+            border-radius: 4px;
+            overflow: hidden;          /* Para que el hover respete las esquinas */
+        }
+
+        /* 3. Los enlaces dentro del menú */
+        .dropdown-content a {
+            color: #333 !important;    /* Texto oscuro forzado */
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;            /* Ocupa todo el ancho disponible */
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid #eee; /* Línea divisoria suave */
+        }
+
+        /* 4. Color al pasar el mouse por la opción */
+        .dropdown-content a:hover {
+            background-color: #007bff; /* Azul tipo policial */
+            color: white !important;
+        }
+
+        /* 5. Mostrar al pasar el mouse por el botón "TABLAS" */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Ajuste la fila del menú */
+        .menu-row {
+            display: flex;
+            justify-content: flex-end; /* Alinea el contenido a la derecha */
+            width: 100%;
+        }
+
+        /* Contenedor del menú principal */
+        .menu-wrapper {
+            display: flex;
+            gap: 20px; /* Espacio entre las opciones */
+        }
+
+            /* Asegurar que el logo ocupe el espacio que debe si usas la clase 'row' */
+        .logo-row {
+            width: 100%;
+            /* Estilos para centrar o alinear el logo */
+        }
+
+        .menu-wrapper a,
+        .menu-wrapper .dropbtn {
+            /* --- REQUERIMIENTO: Letras blancas y negritas --- */
+            color: white; 
+            font-weight: bold;
+            
+            text-decoration: none;
+            padding: -10px 10px; /* Ajuste de altura para subir el menú */
+            white-space: nowrap;
+        }
+
+        /* Opcional: Estilo al pasar el ratón (hover) */
+        .menu-wrapper a:hover,
+        .menu-wrapper .dropbtn:hover {
+            text-decoration: underline; /* Añade un subrayado al pasar el ratón */
+            /* Agrega aquí cualquier efecto de color si lo deseas */
+        }
+    
+        .menu-button {
+            /* --- ELIMINAR SOMBREADO/FONDO BLANCO PREDETERMINADO --- */
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            
+            /* Eliminar el relleno predeterminado del botón */
+            padding: 0; 
+
+            /* --- ESTILOS DE TEXTO DEL MENÚ --- */
+            color: white; 
+            font-weight: bold;
+            cursor: pointer;
+            
+            /* Asegurar que el tamaño de fuente coincida con el resto de tu menú */
+            font-size: 1em; 
+            font-family: inherit;
+        }
+
+        /* Opcional: Para mantener la alineación vertical */
+        .logout-form {
+            display: flex; 
+            align-items: center;
+        }
+
+    </style>
+
+    <!--Start Page loader -->
+    <div id="pageloader">   
+            <div class="loader">
+            <img src="{% static 'images/progress.gif' %}" alt='loader' />
+            </div>
+    </div>
+    <!--End Page loader -->
+            
+    <!--Start Navigation-->
+    <header id="header">
+        {% include 'logo.html' %}
+        <div class="container">
+            <div class="row logo-row">
+                </div>
+
+            <div class="row menu-row">
+                <div class="menu-wrapper">
+
+                    <div class="dropdown">
+                        <button class="dropbtn">📋 TABLAS</button> 
+                        <div id="clientesDropdown" class="dropdown-content">
+                            <a href="{% url 'listado_grupo_siipol' %}"> GRUPOS SIIPOL</a>
+                            <a href="{% url 'listado_brigadas' %}"> BRIGADAS</a>
+                            <a href="{% url 'listado_cuadrantes' %}"> CUADRANTES</a>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'listado_carga_siipol' %}">🛒 CARGAR SIIPOL</a>
+
+                    <div class="dropdown">
+                        <button class="dropbtn">📈 REPORTES</button>
+                        <div class="dropdown-content">
+                            <a href="{% url 'listado_reportes' %}">🚚 GENERAL</a>
+                            <a href="#">📈 SIIPOL</a>
+                            <a href="#">👤 SIIPOL</a>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'logout' %}">❌ SALIR</a>
+
+                    {% if user.is_superuser %}
+                        <form action="{% url 'admin:logout' %}" method="post" class="logout-form">
+                            {% csrf_token %} 
+                            <button type="submit" class="menu-button">👑 ADMIN</button>
+                        </form>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--End Navigation-->
+
+        <!-- Start Slider  -->
+        <section id="home" class="home">
+            <div class="flexslider">
+                <ul class="slides scroll">
+                    <li class="first">
+                        <div class="slider-text-wrapper">  
+                            <div class="container">
+                            </div>
+                        </div>
+                        <img src="{% static 'images/1.jpg' %}" alt="">
+                    </li>
+                    
+                </ul>
+            </div>
+        </section>
+        <!-- End Slider  -->
+
+{% endblock contenido %}
+

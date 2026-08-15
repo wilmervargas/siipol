@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ titulo_reporte }}</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <style>
+            /* ========================================================================= */
+            /* 1. CONFIGURACIÓN DE PÁGINA Y MARCOS ESTÁTICOS                             */
+            /* ========================================================================= */
+            @page {
+                size: letter portrait;
+                margin: 1cm 1cm 2cm 1cm;
+            }
+
+            @frame header {
+                -pdf-frame-content: header-content;
+                top: 0.5cm; 
+                left: 1.5cm;
+                right: 1cm;
+                height: 2.2cm;
+            }
+
+            @frame footer {
+                -pdf-frame-content: footer-content;
+                bottom: 0.5cm; 
+                left: 1.5cm;
+                right: 1cm;
+                height: 1cm; 
+            }
+
+            @frame content {
+                top: 3.0cm;
+                left: 1.5cm;
+                right: 1cm;
+                bottom: 1.5cm;
+            }
+            
+            /* ========================================================================= */
+            /* 2. ESTILOS BASE (TAMAÑO DE LETRA REDUCIDO)                                */
+            /* ========================================================================= */
+            body { 
+                font-family: Arial, sans-serif; 
+                font-size: 8pt; /* Antes 10pt */
+            }
+            
+            #header-content { padding: 0; margin: 0; }
+            
+            h2 { 
+                margin: 0; 
+                padding: 0; 
+                font-size: 12pt; /* Antes 14pt aprox */
+                color: #1a4f8d; 
+                text-align: center; 
+                font-weight: 700; 
+            }
+
+            .header-separator { border-bottom: 2px solid #1a4f8d; margin-top: 5px; margin-bottom: 3px; }
+            
+            #header-content img {
+                max-height: 1.5cm; 
+                width: auto;
+            }
+            
+            .clearfix::after {
+                content: "";
+                display: table;
+                clear: both;
+            }
+
+            /* ========================================================================= */
+            /* 3. ESTILOS DE TABLA                                                       */
+            /* ========================================================================= */
+            table { 
+                width: 100%; 
+                border-collapse: collapse; 
+                margin-top: 0;
+            }
+            
+            thead { 
+                display: table-header-group; 
+            } 
+            
+            thead th { 
+                background-color: #1a4f8d; 
+                color: white; 
+                font-weight: bold; 
+                text-transform: uppercase; 
+                font-size: 7.5pt; /* Encabezados ligeramente más pequeños */
+                padding: 4px 6px; 
+                border: 1px solid #1a4f8d;
+            }
+
+            th, td { 
+                border: 1px solid #ddd; 
+                padding: 4px 6px; /* Padding reducido */
+                text-align: center; 
+            }
+
+            tbody tr:nth-child(even) { background-color: #f7f7f7; }
+
+            /* ========================================================================= */
+            /* 4. ESTILOS DE PIE DE PÁGINA                                               */
+            /* ========================================================================= */
+            #footer-content { 
+                font-size: 7pt; /* Antes 8pt */
+                color: #666; 
+                border-top: 1px solid #ccc; 
+                padding-top: 5px;
+                width: 100%;
+            }
+
+            .fecha-emision {
+                font-size: 7pt;
+                margin-top: 10px;
+                color: #555;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="header-content" class="clearfix">
+            <div class="header" style="display: flex; align-items: center;">
+                <div class="header-logo" style="width: 15%;">
+                    <img src="{{ logo_path }}" alt="Logo"/>
+                </div>
+                
+                <div class="header-title" style="flex-grow: 1; text-align: center;">
+                    <h2>{{ titulo_reporte | upper }}</h2>
+                </div>
+            </div>
+            <div style="clear: both;"></div> 
+            <div class="header-separator"></div>
+        </div> 
+        
+        <table>
+            <thead>
+                <tr>
+                    <th width="4%">Nro.</th>
+                    <th width="10%">Código</th>
+                    <th width="20%">Descripción</th>
+                    <th width="70%">Observaciones</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                {% for cuadran in cuadrantes %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td style="text-align: left;">{{ cuadran.cod_cuadrante | default:'N/A' }}</td>
+                        <td style="text-align: left;">{{ cuadran.descripcion | upper | default:'N/A' }}</td>
+                        <td style="text-align: left;">{{ cuadran.observaciones | upper | default:'N/A' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        <div>
+            <span style="float: left;">Emitido el: {{ fecha_emision|date:"d/m/Y H:i" }}</span>
+        </div>
+
+    </body>
+
+</html>

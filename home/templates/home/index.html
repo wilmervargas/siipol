@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+    Estadísticas SIIPOL
+{% endblock titulo %}
+
+{% block contenido %}
+    <style>
+        .imagen-pequena {
+            width: 100px;
+            height: auto;
+            border-radius: 8px; /* Opcional: para darle bordes redondeados */
+        }
+        .slider-overlay {
+            background-color: rgba(0, 0, 0, 0.2); /* El 0.2 es el nivel de oscuridad (0 es nada, 1 es negro total) */
+            opacity: 0.3; /* También puedes jugar con este valor */
+        }
+        /* El botón que activa el dropdown */
+        .dropbtn {
+            /* --- REQUERIMIENTO: Quitar el sombreado/fondo blanco --- */
+            background-color: transparent; /* Fondo transparente */
+            border: none;                /* Quitar el borde */
+            box-shadow: none;            /* Quitar cualquier sombra */
+            
+            /* --- REQUERIMIENTO: No permitir click (Visualmente) --- */
+            cursor: default; /* Muestra el cursor normal, indicando que no es clickeable */
+            
+            /* Heredar estilos de texto para que se vea como los enlaces */
+            font-size: inherit;
+            font-family: inherit;
+        }
+        /* Definición de la clase que muestra el submenú */
+        .show {
+            display: block; /* Hace visible el submenú */
+        }
+
+        /* El contenido del submenú (por defecto oculto) */
+        .dropdown-content {
+            display: none; /* <-- ¡Clave! Oculta el submenú por defecto */
+            position: absolute; /* Permite que el submenú se "flote" sobre el resto del contenido */
+            background-color: transparent; /* Color de fondo del submenú */
+            min-width: 160px;
+            /* box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); */
+            box-shadow: none;            /* Quitar cualquier sombra */
+            z-index: 1; /* Asegura que se muestre por encima de otros elementos */
+        }
+
+        /* Estilo para los enlaces dentro del submenú */
+        .dropdown-content a {
+            color: black;
+            padding: 5px 5px;
+            text-decoration: none;
+            display: block; /* Hace que cada enlace ocupe su propia línea */
+        }
+
+        /* Efecto al pasar el ratón por los enlaces del submenú */
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        /* CLASE QUE HACE VISIBLE EL SUBMENÚ */
+        .dropdown:hover .dropdown-content {
+            display: block; /* <-- ¡Clave! Muestra el submenú cuando el mouse está sobre el .dropdown */
+        }
+
+        /* Ajuste la fila del menú */
+        .menu-row {
+            display: flex;
+            justify-content: flex-end; /* Alinea el contenido a la derecha */
+            width: 100%;
+        }
+
+        /* Contenedor del menú principal */
+        .menu-wrapper {
+            display: flex;
+            gap: 20px; /* Espacio entre las opciones */
+        }
+
+            /* Asegurar que el logo ocupe el espacio que debe si usas la clase 'row' */
+        .logo-row {
+            width: 100%;
+            /* Estilos para centrar o alinear el logo */
+        }
+
+        .menu-wrapper a,
+        .menu-wrapper .dropbtn {
+            /* --- REQUERIMIENTO: Letras blancas y negritas --- */
+            color: white; 
+            font-weight: bold;
+            
+            text-decoration: none;
+            padding: -10px 10px; /* Ajuste de altura para subir el menú */
+            white-space: nowrap;
+        }
+
+        /* Opcional: Estilo al pasar el ratón (hover) */
+        .menu-wrapper a:hover,
+        .menu-wrapper .dropbtn:hover {
+            text-decoration: underline; /* Añade un subrayado al pasar el ratón */
+            /* Agrega aquí cualquier efecto de color si lo deseas */
+        }
+    </style>
+
+    <!--Start Page loader -->
+    <div id="pageloader">   
+            <div class="loader">
+            <img src="{% static 'images/progress.gif' %}" alt='loader' />
+            </div>
+    </div>
+    <!--End Page loader -->
+            
+    <!--Start Navigation-->
+    <header id="header">
+        {% include 'logo.html' %}
+        <div class="container">
+            <div class="row logo-row">
+                </div>
+
+            <div class="row menu-row">
+                <div class="menu-wrapper">
+
+                    <a href="#home">🏠 HOME</a>
+
+                    <a href="{% url 'login' %}">🚪 ENTRAR</a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <!--End Navigation-->
+
+    <!-- Start Slider  -->
+    <section id="home" class="home">
+        <div class="flexslider">
+            <ul class="slides scroll">
+                <li class="first">
+                    <img src="{% static 'images/1.jpg' %}" alt="Descripción" class="imagen-pequena">
+                </li>
+                
+            </ul>
+        </div>
+    </section>
+    <!-- End Slider  -->
+
+    <script>
+        function toggleDropdown(id) {
+    // Alterna la clase 'show' en el contenido del dropdown
+    document.getElementById(id).classList.toggle("show");
+}
+
+// Opcional: Cierra el dropdown si el usuario hace clic fuera de él
+window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn')) {
+        var dropdowns = document.getElementsByClassName("dropdown-content");
+        for (var i = 0; i < dropdowns.length; i++) {
+            var openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+            }
+        }
+    }
+}
+    </script>
+
+{% endblock contenido %}

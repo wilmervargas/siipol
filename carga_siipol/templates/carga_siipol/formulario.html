@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<style>
+    /* Estilos mejorados para la tabla de detalles */
+    table.alt tbody td, table.alt thead th {
+        padding: 0.4rem 0.5rem !important; /* Un poco más de aire */
+        line-height: 1.2;
+        vertical-align: middle;
+    }
+
+    /* Hacer los campos más evidentes */
+    table.alt input, table.alt select, table.alt textarea {
+        height: 2.2rem !important; /* Un poco más altos */
+        padding: 0 0.5rem !important;
+        margin: 0 !important;
+        font-size: 0.9rem;
+        width: 100%;
+        border: 1.5px solid #bbb !important; /* Borde más visible */
+        border-radius: 4px;
+        background-color: #ffffff;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* Efecto al seleccionar un campo */
+    table.alt input:focus, table.alt select:focus {
+        border-color: #3b18d6 !important;
+        box-shadow: 0 0 5px rgba(59, 24, 214, 0.3);
+        outline: none;
+    }
+
+    /* Contenedor para simular icono dentro del select */
+    /* Contenedor del select para posicionar el icono */
+    .select-wrapper-custom {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Estilo del Select - Haciéndolo más "evidente" */
+    .select-wrapper-custom select {
+        appearance: none; /* Quita la flecha por defecto del sistema */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        padding-right: 30px !important; /* Espacio para el icono de la derecha */
+        border: 2px solid #3b18d6 !important; /* Borde azul más grueso */
+        background-color: #fff !important;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    /* El Icono de lista/flecha */
+    .select-wrapper-custom i {
+        position: absolute;
+        right: 10px;
+        color: #3b18d6;
+        pointer-events: none; /* Importante: permite hacer clic a través del icono */
+        font-size: 0.9rem;
+        z-index: 2;
+    }
+
+    /* Efecto Hover para que sea más interactivo */
+    .select-wrapper-custom:hover select {
+        border-color: #1a4f8d !important;
+        background-color: #f9f9ff !important;
+    }
+
+    .col-principal { width: 25%; }
+    .col-datos { width: 6.25%; }
+    .text-center { text-align: center; }
+
+    .header-container {
+        display: flex; 
+        gap: 10px; 
+        background-color: #f4f4f4; 
+        padding: 30px; 
+        border: 1px solid #ddd; 
+        align-items: flex-end;
+        margin-bottom: 20px;
+    }
+
+    body { 
+        font-family: Arial, sans-serif; 
+        font-size: 9pt; 
+    }
+
+    th, td { 
+        border: 1px solid #ddd; 
+        padding: 4px 6px; 
+        text-align: center; 
+    }
+</style>
+
+<header id="header">
+    <div style="text-align: center; padding: 5px 0px; background-color: #3b18d6;">
+        <h4 style="margin: 0; font-size: 1.4em; color: #ffffff; font-weight: 600; text-transform: uppercase;">
+            Registro Integral SIIPOL
+        </h4>
+    </div>
+</header>
+
+<div class="inner" style="max-width: 100%; margin-top: 20px;">
+    {% if formulario.errors or formset.errors %}
+        <div style="background: #ffdbdb; color: #d80606; padding: 10px; border: 1px solid #d80606; margin-bottom: 10px;">
+            {{ formulario.errors }}
+            {{ formset.non_form_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="header-container">
+            <div style="flex: 3; display: flex; gap: 15px;">
+                <div style="min-width: 80px;"> 
+                    <label style="font-weight: bold; color: #3b18d6; margin-bottom: 4px; display: block;">{{ formulario.fecha_siipol.label }}</label>
+                    {{ formulario.fecha_siipol }}
+                </div>
+                <div style="min-width: 400px;"> 
+                    <label style="font-weight: bold; color: #3b18d6; margin-bottom: 4px; display: block;">{{ formulario.cod_grupo.label }}</label>
+                    {{ formulario.cod_grupo }}
+                </div>
+                <div style="min-width: 350px;"> 
+                    <label style="font-weight: bold; color: #3b18d6; margin-bottom: 4px; display: block;">{{ formulario.observaciones.label }}</label>
+                    {{ formulario.observaciones }}
+                </div>
+            </div>
+
+            <div style="width: 40%; display: flex; gap: 8px; justify-content: flex-end; border-left: 1px solid #ddd; padding-left: 10px; align-items: center;">
+                {% if carga.id %}
+                    <a href="{% url 'reporte_carga_siipol_diario_pdf' carga.id %}" target="_blank" class="button icon fa-print" style="background-color: #1a4f8d; color: white !important; height: 45px; line-height: 45px; border-radius: 4px; flex: 1; text-align: center; font-size: 10px; border: none;">IMPRIMIR</a>
+                {% endif %}
+                <button type="submit" class="button special icon fa-save" style="background-color: #6baf4c; color: white !important; height: 45px; flex: 1; font-size: 10px; border-radius: 4px; border: none;">GUARDAR</button>
+                <a href="{% url 'listado_carga_siipol' %}" class="button icon fa-close" style="background-color: #d80606; color: white !important; height: 45px; line-height: 45px; border-radius: 4px; flex: 1; text-align: center; font-size: 10px; border: none;">CANCELAR</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <header class="align-center" style="margin-bottom: 10px;">
+                <h4 style="color: #3b18d6;">Detalles SIIPOL</h4>
+            </header>
+
+            {{ formset.management_form }}
+            <div style="overflow-x: auto;">
+                <table class="alt">
+                    <thead>
+                        <tr>
+                            <th class="col-principal"><i class="fa fa-map-marker"></i> Cuadrante</th>
+                            <th class="col-principal"><i class="fa fa-users"></i> Brigada</th>
+                            <th class="col-datos text-center">Pers.</th>
+                            <th class="col-datos text-center">Veh.</th>
+                            <th class="col-datos text-center">Mot.</th>
+                            <th class="col-datos text-center">Arm.</th>
+                            <th class="col-datos text-center">Cos.</th>
+                            <th class="col-datos text-center">Hist.</th>
+                            <th class="col-principal">Observaciones</th>
+                            <th style="width: 50px;" class="text-center">Borrar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for form in formset %}
+                        <tr>
+                            <td style="width: 350px;">
+                                {{ form.id }}
+                                <div class="select-wrapper-custom">
+                                    {{ form.cod_cuadrante }}
+                                </div>
+                            </td>
+
+                            <td style="width: 350px;">
+                                <div class="select-wrapper-custom">
+                                    {{ form.cod_brigada }}
+                                </div>
+                            </td>
+                            <td class="text-center">{{ form.personas }}</td>
+                            <td class="text-center">{{ form.vehiculos }}</td>
+                            <td class="text-center">{{ form.motos }}</td>
+                            <td class="text-center">{{ form.armas }}</td>
+                            <td class="text-center">{{ form.cosas }}</td>
+                            <td class="text-center">{{ form.historiales }}</td>
+                            <td>{{ form.observaciones_detalles }}</td>
+                            <td class="text-center">
+                                {% if formset.can_delete %}
+                                    <div style="display: none;">{{ form.DELETE }}</div>
+                                    <button type="button" class="button special icon fa-trash" onclick="marcarEliminado(this)" style="background-color: #d80606; color: white; width: 30px; height: 30px; padding:0; border-radius: 4px;"></button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    function marcarEliminado(btn) {
+        const fila = btn.closest('tr');
+        const checkboxEliminar = fila.querySelector('input[type="checkbox"][name$="-DELETE"]');
+        if (checkboxEliminar) {
+            checkboxEliminar.checked = true;
+            fila.style.display = 'none';
+        }
+    }
+    // ... (resto del script de navegación Enter)
+</script>
+{% endblock %}

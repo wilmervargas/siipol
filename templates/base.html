@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE HTML>
+<html lang="es-ve" class="no-js">
+
+	<head>
+
+		<!-- Mobile Specific Metas -->
+		<meta charset="utf-8">
+		<meta name="author" content="">
+		<meta name="keywords" content="">
+		<meta name="description" content="">		
+
+		<title>
+            {% block titulo %}
+
+			{% endblock titulo %}
+        </title>
+
+        <!-- Mobile Specific Metas -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<!--styles -->
+		<link rel="stylesheet" href="{% static 'css/modal.css' %}" />
+		<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+		<link rel="stylesheet" href="{% static 'css/main.css' %}"/>
+
+		<link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+		<link href="{% static 'js/owl-carousel/owl.carousel.css' %}" rel="stylesheet">
+		<link href="{% static 'js/owl-carousel/owl.theme.css' %}" rel="stylesheet">
+		<link href="{% static 'js/owl-carousel/owl.transitions.css' %}" rel="stylesheet">
+		<link href="{% static 'css/magnific-popup.css' %}" rel="stylesheet">
+		<link rel="stylesheet" type="text/css" href="{% static 'css/animate.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/etlinefont.css' %}">
+		<link href="{% static 'css/style.css' %}" type="text/css"  rel="stylesheet"/>
+		<link href="{% static 'css/my_styles.css' %}" type="text/css"  rel="stylesheet"/>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	</head>
+	
+	<body data-spy="scroll" data-target="#main-menu">
+
+		{% block contenido %}
+
+        {% endblock contenido %}
+
+		<a href="#" class="scrollup"> <i class="fa fa-chevron-up"> </i> </a>
+		<script type="text/javascript" src="{% static 'js/jquery-1.11.1.min.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/bootstrap.min.js' %}"></script> 
+		<script type="text/javascript" src="{% static 'js/owl-carousel/owl.carousel.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.flexslider-min.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/easing.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.easypiechart.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.appear.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.parallax-1.1.3.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/jquery.mixitup.min.js' %}"></script>
+		<script type="text/javascript" src="{% static 'js/custom.js' %}"></script>
+
+		<!-- Scripts -->
+		<!-- <script defer src="{% static 'js/jquery.min.js' %}"></script> -->
+		<script defer src="{% static 'js/jquery.scrollex.min.js' %}"></script>
+		<script defer src="{% static 'js/skel.min.js' %}"></script>
+		<script defer src="{% static 'js/util.js' %}"></script>
+		<script defer src="{% static 'js/popper.min.js' %}"></script>
+		<!-- <script defer src="{% static 'js/bootstrap.min.js' %}"></script> -->
+		<script defer src="{% static 'js/main.js' %}"></script>
+		<script src="{% static 'js/modal.js' %}"></script>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+				integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+				crossorigin="anonymous"></script>		
+
+	</body>
+
+	<script>
+        // 🎯 Lógica JavaScript para ocultar los mensajes después de 5 segundos (5000 ms)
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Selecciona todos los elementos con la clase 'alert' dentro del 'message-container'
+            const message_container = document.querySelector('.message-container');
+            
+            if (message_container) {
+                // Configura un temporizador que se ejecutará después de 5000 milisegundos (5 segundos)
+                setTimeout(() => {
+                    // Oculta el contenedor de mensajes
+                    // Opcional: puedes usar una animación simple de 'fade out' con CSS aquí.
+                    message_container.style.display = 'none'; 
+                    
+                }, 5000); // 5000 milisegundos = 5 segundos
+            }
+        });
+    </script>
+
+	<footer style="
+		/* Posicionamiento fijo */
+		position: fixed;
+		/* Anclar a la parte inferior */
+		bottom: 0;
+		/* Extender a todo el ancho */
+		width: 100%;
+		/* Asegurar que esté por encima de otros elementos si es necesario */
+		z-index: 1000;
+		/* Mantener el padding que ya tenías */
+		padding: 0;
+		/* Opcional: un color de fondo para que no se mezcle */
+		background-color: black;
+		/* Opcional: un borde superior para separarlo */
+		border-top: 1px solid #eee;">
+
+		{% if messages %}
+		<div class="message-container">
+			{% for message in messages %}
+				<div class="alert alert-{{ message.tags }}" role="alert">
+					{{ message }}
+				</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+
+		<div class="container" style="padding: 1px 0;">
+			<div class="row">
+				<div class="col-md-10 col-sm-6 col-xs-6">
+					<div class="copyright">
+						<p style="margin: 1px 0;">
+							Copyright © 2025 Todos los derechos reservados por: <a href="#">IAMPOSAD</a>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</footer>
+
+</html>

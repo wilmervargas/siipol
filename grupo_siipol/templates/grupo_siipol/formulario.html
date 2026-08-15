@@ -1,0 +1,9 @@
+<form action="" method="post">
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit" style="background-color: #6baf4c; color: white;" class="button special icon fa-save">Guardar</button>
+    <a href="{% url 'listado_grupo_siipol' %}" style="background-color: #d80606; color: white;" class="button special icon fa-close">Cancelar</a>
+
+</form>

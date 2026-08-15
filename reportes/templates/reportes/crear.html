@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load l10n %}
+
+{% block titulo %}
+    {{ titulo }}
+{% endblock titulo %}
+
+{% block contenido %}
+   <!-- Header -->
+    <header id="header">
+        <div style="text-align: center;
+            padding: 5px 0px 5px 0px;
+            background-color: #3b18d6;">
+            <a href="#" style="text-decoration: none;"> 
+                <h4 style="
+                    margin: 0; 
+                    font-size: 1.4em;
+                    color: #ffffff;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;"
+                >Agregar Carga SIIPOL</h4>
+            </a>
+        </div>
+    </header>
+
+    <!-- two -->
+    <section id="one" class="wrapper style2">
+        <div class="inner">
+            <div class="box">
+                <div class="content">
+                    {% include 'carga_siipol/formulario.html' %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock contenido %}

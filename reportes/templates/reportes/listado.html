@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load l10n %}
+
+{% block titulo %}
+    {{ titulo }}
+{% endblock titulo %}
+
+{% block contenido %}
+
+    <header>
+        <div style="text-align: center;
+            padding: 5px 0px 5px 0px;
+            background-color: #3b18d6;">
+            <a href="#" style="text-decoration: none;"> 
+                <h4 style="
+                    margin: 0; 
+                    font-size: 1.4em;
+                    color: #ffffff;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;"
+                >REPORTES GENERALES SIIPOL</h4>
+            </a>
+        </div>
+    </header>
+
+    <section id="three" style="width: 100%;
+            max-width: none !important;
+            margin-left: auto !important; 
+            margin-right: auto !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;">
+
+        <header class="align-center" style="
+            display: flex; 
+            gap: 5px; 
+            justify-content: center; 
+            padding: 0px 0; margin-top: -8px; margin-bottom: 0px;">
+            
+            <a href="{% url 'reportes_salidas_siipol_pdf' %}?order_by={{ order_by }}" target="_blank"
+                rel="noopener noreferrer"
+                class="button special icon fa-file-pdf-o"
+                title="Exportar a PDF"
+                style="background-color: #d80606; color: white; padding: 2px 4px; width: 32px; font-size: 1.0em; border-radius: 6px; transition: all 0.2s; display: flex; justify-content: center; align-items: center; margin-top: 10px;"></a> 
+            
+            <a href="{% url 'reportes_salidas_siipol_excel' %}?order_by={{ order_by }}"
+                class="button special icon fa-file-excel-o"
+                title="Exportar a Excel enriquecido"
+                style="background-color: #10a33c; color: white; padding: 2px 4px; width: 32px; font-size: 1.0em; border-radius: 6px; transition: all 0.2s; display: flex; justify-content: center; align-items: center; margin-top: 10px;"></a> 
+
+            <div class="align-right">
+                <a href="{% url 'dashboard' %}" 
+                    class="button special icon fa-arrow-left" 
+                    style="background-color: #0b2df0; color: white; padding: 2px 4px; width: 70px; font-size: 1.0em; border-radius: 6px; transition: all 0.2s; display: flex; justify-content: center; align-items: center; margin-top: 10px;">Salir</a>
+            </div>
+        </header>
+
+        <div class="inner">
+            <div class="box">
+                <div class="content" style="width: 100%; justify-content: center;">
+                    
+                    <div class="align-center" style="margin-top: -20px; margin-bottom: 10px; border: 0px solid white; padding: 0px; border-radius: 5px; background-color: rgba(31, 146, 192, 0.247);">
+                        <form method="get" action="{% url 'listado_reportes' %}">
+                            <input type="hidden" name="order_by" value="{{ order_by }}">
+                            <div style="margin-bottom: 0px; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 15px; padding-left: 15px;">
+                                <div style="min-width: 250px; max-width: 300px; margin-top: 5px; width: 400px;"> 
+                                    {{ filter_form.search_query.label_tag }}
+                                    {{ filter_form.search_query }}
+                                </div>
+                                <div style="min-width: 30px; max-width: 30px; margin-top: 5px; margin-left: auto;">
+                                    <div style="display: flex; flex-direction: column; gap: 5px; padding-bottom: 5px;">                                         
+                                        <button type="submit" class="button special" title="Aplicar Filtros" style="background-color: #3e858e; color: white; width: 35px; height: 35px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa fa-filter"></i>
+                                        </button>
+                                        <a href="{% url 'listado_reportes' %}?order_by={{ order_by }}" class="button special" title="Limpiar Filtros" style="background-color: #9c9c9c; color: white; width: 35px; height: 35px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-12">
+                        <div style="margin-top: 0px; margin-left: 50px;">
+                            {% include 'paginador.html' with order_by=order_by query_string=query_string %}
+                        </div>
+
+                        <div class="table-wrapper" style="max-height: 65vh; overflow-y: auto; border: 1px solid #ddd;">
+                            <table class="alt" style="width: 100%; font-size: 0.85em; border-collapse: separate; border-spacing: 0;">
+                                <thead style="position: sticky; top: 0; z-index: 10;">
+                                    <tr style="background-color: #3b18d6; color: white;">
+                                        <th style="padding: 4px 8px; color: white; background-color: #3b18d6;">ID / Fecha</th>
+                                        <th style="padding: 4px 8px; color: white; background-color: #3b18d6;">Grupo / Integrantes</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Pers.</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Veh.</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Moto</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Arma</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Cos.</th>
+                                        <th style="text-align: center; padding: 4px 2px; color: white; background-color: #3b18d6;">Hist.</th>
+                                        <th style="padding: 4px 8px; color: white; background-color: #3b18d6;">Observaciones</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody style="background-color: rgba(255, 255, 255, 0.3);">
+                                    {% for carga in entity %}
+                                        <tr style="background-color: #f1f1f1; font-weight: bold;">
+                                            <td colspan="9" style="padding: 3px 8px; white-space: nowrap;">
+                                                <span style="font-size: 0.75em;">ID: {{ carga.id }}</span> | 
+                                                {{ carga.fecha_siipol|date:"d/m/Y" }} | {{ carga.cod_grupo.cod_grupo }} - {{ carga.cod_grupo.integrantes }}
+                                            </td>
+                                        </tr>
+
+                                        {% for detalle in carga.carga_siipol.all %}
+                                        <tr>
+                                            <td colspan="2" style="border-left: 4px solid #3b18d6; padding: 2px 8px;">
+                                                {% if detalle.cod_cuadrante and detalle.cod_brigada %}
+                                                    {{ detalle.cod_cuadrante }} | {{ detalle.cod_brigada }}
+                                                {% else %}
+                                                    {{ detalle.cod_cuadrante|default_if_none:"" }}{{ detalle.cod_brigada|default_if_none:"" }}
+                                                {% endif %}
+                                            </td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ detalle.personas }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ detalle.vehiculos }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ detalle.motos }}</td>
+                                            <td style="text-align: center; color: red; padding: 2px 2px;">{{ detalle.armas }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ detalle.cosas }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ detalle.historiales }}</td>
+                                            <td style="padding: 2px 8px; max-width: 50vw; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                                <small>{{ detalle.observaciones_detalles|default:"" }}</small>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+
+                                        {% if carga.carga_siipol.all %}
+                                        <tr style="background-color: #e8eaf6; font-weight: bold; border-top: 2px solid #3b18d6;">
+                                            <td colspan="2" style="text-align: right; color: #3b18d6; padding: 2px 10px;">SUBTOTALES:</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ carga.sub_personas|default:0 }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ carga.sub_vehiculos|default:0 }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ carga.sub_motos|default:0 }}</td>
+                                            <td style="text-align: center; color: red; padding: 2px 2px;">{{ carga.sub_armas|default:0 }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ carga.sub_cosas|default:0 }}</td>
+                                            <td style="text-align: center; padding: 2px 2px;">{{ carga.sub_historiales|default:0 }}</td>
+                                            <td style="background-color: #f1f1f1; padding: 2px;"></td>
+                                        </tr>
+                                        {% endif %}
+
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="margin-left: 50px; margin-top: 10px;">
+                            {% include 'paginador.html' with order_by=order_by query_string=query_string %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Lógica del modal original mantenida sin cambios
+        const deleteModal = document.getElementById("deleteModal");
+        const closeBtn = document.querySelector(".close-btn");
+        const cancelBtns = document.querySelectorAll(".cancel-btn");
+        const confirmDeleteLink = document.getElementById("confirmDeleteLink");
+        const deleteEntityName = document.getElementById("deleteEntityName");
+
+        function openModal(deleteUrl, entityName) {
+            confirmDeleteLink.href = deleteUrl;
+            deleteEntityName.textContent = entityName;
+            deleteModal.style.display = "flex"; 
+        }
+
+        closeBtn.onclick = function() { deleteModal.style.display = "none"; }
+        cancelBtns.forEach(btn => { btn.onclick = function() { deleteModal.style.display = "none"; } });
+        window.onclick = function(event) { if (event.target == deleteModal) { deleteModal.style.display = "none"; } }
+    </script>
+
+{% endblock contenido %}
